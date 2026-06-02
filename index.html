@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>פוסטים לקבוצת שוק ההון</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: linear-gradient(135deg, #075e54 0%, #128c7e 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #2c3e50;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+    padding: 20px;
+  }
+  header h1 {
+    font-size: 2.2em;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+  header p {
+    font-size: 1.1em;
+    opacity: 0.95;
+  }
+  .updated-tag {
+    display: inline-block;
+    margin-top: 12px;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    backdrop-filter: blur(10px);
+  }
+  .section-title {
+    color: white;
+    font-size: 1.3em;
+    font-weight: 700;
+    margin: 25px 5px 15px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pool-meta {
+    color: rgba(255,255,255,0.85);
+    font-size: 0.8em;
+    font-weight: 500;
+    background: rgba(0,0,0,0.15);
+    padding: 3px 10px;
+    border-radius: 12px;
+  }
+  .post-card {
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    transition: transform 0.2s, opacity 0.25s;
+  }
+  .post-card.market {
+    border: 3px solid #ffd54f;
+  }
+  .post-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #ecf0f1;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .post-title {
+    font-size: 1.3em;
+    color: #075e54;
+    font-weight: 700;
+  }
+  .post-meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-weight: 600;
+  }
+  .badge.market { background: #fff3e0; color: #e65100; }
+  .badge.education { background: #e3f2fd; color: #1565c0; }
+  .badge.tips { background: #f3e5f5; color: #6a1b9a; }
+  .post-content {
+    background: #f7f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    white-space: pre-wrap;
+    font-size: 0.98em;
+    line-height: 1.8;
+    color: #333;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    border: 1px solid #e1e4e8;
+    max-height: 500px;
+    overflow-y: auto;
+  }
+  .post-content strong { color: #075e54; font-weight: 700; }
+  .post-content em { color: #666; font-style: italic; font-size: 0.9em; }
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    transition: all 0.2s;
+    font-family: inherit;
+  }
+  .btn-copy { background: #25d366; color: white; }
+  .btn-copy:hover { background: #1ebe5d; }
+  .btn-next { background: #128c7e; color: white; }
+  .btn-next:hover { background: #0e6e63; }
+  .btn-preview { background: #34495e; color: white; }
+  .btn-preview:hover { background: #2c3e50; }
+  .btn.done { background: #2e7d32; }
+  .word-count { color: #999; font-size: 0.85em; }
+  .empty-pool {
+    background: rgba(255,255,255,0.95);
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    color: #555;
+    line-height: 1.7;
+  }
+  .loading {
+    background: rgba(255,255,255,0.95);
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    color: #555;
+    line-height: 1.7;
+  }
+  .reset-bar {
+    text-align: center;
+    margin-top: 10px;
+  }
+  .reset-btn {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 8px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85em;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+  }
+  .reset-btn:hover { background: rgba(255,255,255,0.3); }
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #2e7d32;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .preview-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .preview-modal.show { display: flex; }
+  .preview-content {
+    background: #ECE5DD;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 20px;
+    position: relative;
+  }
+  .whatsapp-bubble {
+    background: #DCF8C6;
+    border-radius: 8px 0 8px 8px;
+    padding: 12px 14px;
+    white-space: pre-wrap;
+    font-size: 0.95em;
+    line-height: 1.6;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+    position: relative;
+  }
+  .whatsapp-bubble strong { font-weight: 700; }
+  .whatsapp-bubble em { color: #555; }
+  .close-btn {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: white;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2em;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+  footer {
+    text-align: center;
+    color: rgba(255,255,255,0.8);
+    margin-top: 30px;
+    padding: 20px;
+    font-size: 0.9em;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>פוסטים לקבוצת שוק ההון</h1>
+    <p>לחיצה אחת ויש לכם פוסט מוכן להדבקה ב-WhatsApp</p>
+    <div class="updated-tag" id="updatedTag"></div>
+  </header>
+
+  <div class="section-title">📈 עדכון השוק היומי</div>
+  <div id="marketPostContainer"></div>
+
+  <div class="section-title">
+    💡 פוסטים לקבוצה
+    <span class="pool-meta" id="poolMeta"></span>
+  </div>
+  <div id="poolContainer"></div>
+  <div class="reset-bar">
+    <button class="reset-btn" onclick="resetUsed()">אפס היסטוריה (הצג שוב את כל הפוסטים)</button>
+  </div>
+
+  <footer>
+    הפוסטים מעוצבים בפורמט WhatsApp - כוכביות (*) הופכות לטקסט מודגש בעת הדבקה.<br>
+    לחיצה על "הועתק והעלה לקבוצה" מעתיקה את הפוסט ומחליפה אותו בפוסט חדש מהמאגר.<br>
+    התוכן מתחדש אוטומטית בענן בכל יום בשעה 08:00.
+  </footer>
+</div>
+
+<div class="preview-modal" id="previewModal">
+  <div class="preview-content">
+    <button class="close-btn" onclick="closePreview()">×</button>
+    <div class="whatsapp-bubble" id="previewText"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">הפוסט הועתק!</div>
+
+<script>
+/* ============================================================
+   הנתונים נטענים מהשרת דרך /api/posts. השרת בענן (Railway)
+   מחדש אותם אוטומטית כל יום עם נתוני שוק אמיתיים.
+   ============================================================ */
+
+let marketPost = null;
+let poolPosts = [];
+
+const USED_KEY = 'whatsapp_posts_used_v1';
+const VISIBLE_SLOTS = 3;
+
+function getUsed() {
+  try { return JSON.parse(localStorage.getItem(USED_KEY)) || []; }
+  catch(e) { return []; }
+}
+function setUsed(arr) {
+  try { localStorage.setItem(USED_KEY, JSON.stringify(arr)); } catch(e) {}
+}
+function markUsed(id) {
+  const used = getUsed();
+  if (!used.includes(id)) { used.push(id); setUsed(used); }
+}
+function resetUsed() {
+  setUsed([]);
+  renderPool();
+  updatePoolMeta();
+  showToast('ההיסטוריה אופסה - כל הפוסטים זמינים שוב');
+}
+
+function availablePosts() {
+  const used = getUsed();
+  return poolPosts.filter(p => !used.includes(p.id));
+}
+
+function formatForHtml(text) {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\*([^\*\n]+)\*/g, '<strong>$1</strong>')
+    .replace(/_([^_\n]+)_/g, '<em>$1</em>');
+}
+
+function countWords(text) {
+  return text.trim().split(/\s+/).length;
+}
+
+function copyText(text) {
+  return new Promise((resolve) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(resolve).catch(() => fallbackCopy(text, resolve));
+    } else {
+      fallbackCopy(text, resolve);
+    }
+  });
+}
+function fallbackCopy(text, resolve) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch(e) {}
+  document.body.removeChild(ta);
+  resolve();
+}
+
+/* ----- פוסט עדכון השוק ----- */
+function renderMarketPost() {
+  const c = document.getElementById('marketPostContainer');
+  c.innerHTML = '';
+  if (!marketPost) return;
+  const card = document.createElement('div');
+  card.className = 'post-card market';
+  card.innerHTML = `
+    <div class="post-header">
+      <div class="post-title">${marketPost.title}</div>
+      <div class="post-meta">
+        <span class="badge market">עדכון שוק</span>
+        <span class="word-count">${countWords(marketPost.text)} מילים</span>
+      </div>
+    </div>
+    <div class="post-content">${formatForHtml(marketPost.text)}</div>
+    <div class="actions">
+      <button class="btn btn-copy">העתק לוואטסאפ</button>
+      <button class="btn btn-preview">תצוגה מקדימה</button>
+    </div>
+  `;
+  card.querySelector('.btn-copy').addEventListener('click', (e) => {
+    copyText(marketPost.text).then(() => {
+      showToast('פוסט עדכון השוק הועתק!');
+      const b = e.target; b.textContent = 'הועתק!'; b.classList.add('done');
+      setTimeout(() => { b.textContent = 'העתק לוואטסאפ'; b.classList.remove('done'); }, 2000);
+    });
+  });
+  card.querySelector('.btn-preview').addEventListener('click', () => showPreview(marketPost.text));
+  c.appendChild(card);
+}
+
+/* ----- מאגר הפוסטים עם רוטציה ----- */
+function buildPoolCard(post) {
+  const card = document.createElement('div');
+  card.className = 'post-card';
+  card.dataset.id = post.id;
+  card.innerHTML = `
+    <div class="post-header">
+      <div class="post-title">${post.title}</div>
+      <div class="post-meta">
+        <span class="badge ${post.category}">${post.categoryLabel}</span>
+        <span class="word-count">${countWords(post.text)} מילים</span>
+      </div>
+    </div>
+    <div class="post-content">${formatForHtml(post.text)}</div>
+    <div class="actions">
+      <button class="btn btn-copy main-action">הועתק והעלה לקבוצה</button>
+      <button class="btn btn-next">פוסט אחר</button>
+      <button class="btn btn-preview">תצוגה מקדימה</button>
+    </div>
+  `;
+  card.querySelector('.main-action').addEventListener('click', () => {
+    copyText(post.text).then(() => {
+      markUsed(post.id);
+      showToast('הפוסט הועתק! מחליף בפוסט חדש מהמאגר');
+      advanceCard(card);
+      updatePoolMeta();
+    });
+  });
+  card.querySelector('.btn-next').addEventListener('click', () => {
+    advanceCard(card, false);
+  });
+  card.querySelector('.btn-preview').addEventListener('click', () => showPreview(post.text));
+  return card;
+}
+
+function shownIds() {
+  return Array.from(document.querySelectorAll('#poolContainer .post-card'))
+    .map(c => c.dataset.id);
+}
+
+function pickNext(excludeId) {
+  const onScreen = shownIds();
+  const candidates = availablePosts().filter(p => !onScreen.includes(p.id) && p.id !== excludeId);
+  if (candidates.length === 0) return null;
+  return candidates[Math.floor(Math.random() * candidates.length)];
+}
+
+function advanceCard(card, fade = true) {
+  const next = pickNext(card.dataset.id);
+  const container = document.getElementById('poolContainer');
+  if (!next) {
+    card.remove();
+    if (document.querySelectorAll('#poolContainer .post-card').length === 0) {
+      renderPool();
+    }
+    return;
+  }
+  const newCard = buildPoolCard(next);
+  if (fade) {
+    card.style.opacity = '0';
+    setTimeout(() => { container.replaceChild(newCard, card); }, 250);
+  } else {
+    container.replaceChild(newCard, card);
+  }
+}
+
+function renderPool() {
+  const container = document.getElementById('poolContainer');
+  container.innerHTML = '';
+  const avail = availablePosts();
+  if (avail.length === 0) {
+    container.innerHTML = `<div class="empty-pool">
+      <strong>נוצלו כל הפוסטים במאגר 🎉</strong><br>
+      המערכת תוסיף פוסטים חדשים אוטומטית, או שתוכלו לאפס את ההיסטוריה ולהציג שוב את כל הפוסטים.
+    </div>`;
+    return;
+  }
+  const pool = [...avail];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  pool.slice(0, VISIBLE_SLOTS).forEach(post => container.appendChild(buildPoolCard(post)));
+}
+
+function updatePoolMeta() {
+  const used = getUsed().filter(id => poolPosts.some(p => p.id === id)).length;
+  const total = poolPosts.length;
+  document.getElementById('poolMeta').textContent = `${total - used}/${total} פוסטים זמינים`;
+}
+
+/* ----- תצוגה מקדימה ----- */
+function showPreview(text) {
+  document.getElementById('previewText').innerHTML = formatForHtml(text);
+  document.getElementById('previewModal').classList.add('show');
+}
+function closePreview() {
+  document.getElementById('previewModal').classList.remove('show');
+}
+document.getElementById('previewModal').addEventListener('click', (e) => {
+  if (e.target.id === 'previewModal') closePreview();
+});
+
+/* ----- טוסט ----- */
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg || 'הפוסט הועתק!';
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+/* ----- אתחול: טעינת נתונים מהשרת ----- */
+function formatDateHe(iso) {
+  if (!iso) return '';
+  const parts = iso.split('-');
+  if (parts.length !== 3) return iso;
+  return `${parts[2]}.${parts[1]}.${parts[0]}`;
+}
+
+function showLoading() {
+  document.getElementById('marketPostContainer').innerHTML =
+    '<div class="loading">טוען תוכן עדכני…</div>';
+}
+
+async function init() {
+  showLoading();
+  try {
+    const res = await fetch('/api/posts', { cache: 'no-store' });
+    if (!res.ok) throw new Error('שגיאת שרת ' + res.status);
+    const data = await res.json();
+    marketPost = data.marketPost || null;
+    poolPosts = Array.isArray(data.poolPosts) ? data.poolPosts : [];
+  } catch (e) {
+    document.getElementById('marketPostContainer').innerHTML =
+      '<div class="empty-pool"><strong>שגיאה בטעינת התוכן</strong><br>נסו לרענן את הדף בעוד רגע.</div>';
+    console.error(e);
+    return;
+  }
+
+  document.getElementById('updatedTag').textContent =
+    'עודכן לאחרונה: ' + (formatDateHe(marketPost && marketPost.updated) || (marketPost && marketPost.updated) || '—');
+
+  renderMarketPost();
+  renderPool();
+  updatePoolMeta();
+}
+
+init();
+</script>
+</body>
+</html>
